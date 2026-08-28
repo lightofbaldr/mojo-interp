@@ -1,0 +1,5 @@
+bin/
+.pixi/
+*.orig
+__pycache__/
+*.pyc

@@ -1,0 +1,25 @@
+[workspace]
+name = "mojo-interp"
+version = "0.1.0"
+description = "Interpretability instruments for LLM residual-stream activations."
+channels = ["conda-forge", "https://conda.modular.com/max"]
+platforms = ["linux-64"]
+
+[dependencies]
+# Mojo 1.0.0 stable toolchain for the mojo/ tools.
+max = "*"
+python = ">=3.12"
+# Python tools (koopman DMD spectrum, jspace readout):
+numpy = "*"
+scipy = "*"
+
+[pypi-dependencies]
+# torch is used by the Python tools for GPU SVD/eig (koopman) and the lens readout (jspace).
+torch = "*"
+
+[tasks]
+# Build every Mojo tool; each emits a standalone binary.
+build-twonn = "mojo build mojo/twonn/two_nn.mojo -o bin/twonn"
+build-pca = "mojo build mojo/pca/pca.mojo -o bin/pca"
+build-h0 = "mojo build mojo/tda/h0.mojo -o bin/h0"
+build-subspace = "mojo build mojo/subspace/subspace.mojo -o bin/subspace"
