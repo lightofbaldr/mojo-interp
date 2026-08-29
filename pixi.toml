@@ -27,3 +27,6 @@ build-h0 = "mojo build mojo/tda/h0.mojo -o bin/h0"
 build-subspace = "mojo build mojo/subspace/subspace.mojo -o bin/subspace"
 build-jspaces = "mojo build mojo/jspace/jspaces_encode.mojo -o bin/jspaces_encode"
 build-jlens-live = "mojo build mojo/jspace/jlens_live.mojo -o bin/jlens_live"
+# GPU variants — build on the target GPU arch (Mojo bakes one NVPTX arch per binary).
+build-jspaces-gpu = "mojo build mojo/jspace/jspaces_encode_gpu.mojo -o bin/jspaces_encode_gpu"
+build-jlens-live-gpu = "mojo build mojo/jspace/jlens_live_gpu.mojo -o bin/jlens_live_gpu"

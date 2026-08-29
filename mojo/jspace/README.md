@@ -37,6 +37,22 @@ pixi run mojo build mojo/jspace/jspaces_encode.mojo -o jspaces_encode
 pixi run mojo build mojo/jspace/jlens_live.mojo    -o jlens_live
 ```
 
+### GPU variants
+
+`jspaces_encode_gpu.mojo` and `jlens_live_gpu.mojo` run the decode matvec on an NVIDIA GPU (the
+host does the cheap `J·h`/RMSNorm pre-step and the TopK). The live GPU kernel keeps the fold matrix
+`M_l` resident and reads one activation per token — a `--fp32` fast path trades the Float64 byte-exact
+guarantee for ~half the resident memory and µs-scale launches (validated on TopK-index agreement).
+`K_c` must be a multiple of 8.
+
+```bash
+pixi run mojo build mojo/jspace/jspaces_encode_gpu.mojo -o jspaces_encode_gpu
+pixi run mojo build mojo/jspace/jlens_live_gpu.mojo     -o jlens_live_gpu
+```
+
+Mojo bakes a single GPU target arch into each binary, so **build on the target arch** (validated on
+discrete Blackwell, `sm_120`); the Float64 kernels are byte-exact to the NumPy oracle and the CPU tools.
+
 ## Run
 
 ```bash
