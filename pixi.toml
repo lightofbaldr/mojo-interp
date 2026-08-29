@@ -16,6 +16,8 @@ scipy = "*"
 [pypi-dependencies]
 # torch is used by the Python tools for GPU SVD/eig (koopman) and the lens readout (jspace).
 torch = "*"
+# transformers supplies the tokenizer the jspace readout uses to decode concept ids.
+transformers = "*"
 
 [tasks]
 # Build every Mojo tool; each emits a standalone binary.
@@ -23,3 +25,5 @@ build-twonn = "mojo build mojo/twonn/two_nn.mojo -o bin/twonn"
 build-pca = "mojo build mojo/pca/pca.mojo -o bin/pca"
 build-h0 = "mojo build mojo/tda/h0.mojo -o bin/h0"
 build-subspace = "mojo build mojo/subspace/subspace.mojo -o bin/subspace"
+build-jspaces = "mojo build mojo/jspace/jspaces_encode.mojo -o bin/jspaces_encode"
+build-jlens-live = "mojo build mojo/jspace/jlens_live.mojo -o bin/jlens_live"

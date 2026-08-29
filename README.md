@@ -26,8 +26,9 @@ Given a residual-stream capture `[N, L, D]`:
 | `mojo/tda` | topological data analysis — H₀ persistence, persistence images, Wasserstein/Sinkhorn | connectedness and shape of the representation manifold |
 | `mojo/subspace` | top-k SVD basis + principal angles | how two representations' subspaces relate |
 | `mojo/sipit` | topology / SIPIT sweep | per-layer structure across depth |
+| `mojo/jspace` | global-workspace readout in Mojo (Jacobian lens) | which concepts the workspace is "poised to verbalize" at each layer — offline + a folded one-matvec live path, byte-exact validated, ranking-lossless fold |
 | `python/koopman` | Dynamic Mode Decomposition spectrum (Schmid 2010) | the dynamical *phase portrait* across depth — collapse (\|λ\|<1), ignition (\|λ\|>1), oscillation/loops (complex λ≈1), and base-vs-trained *bifurcation*; reports a reconstruction-error guardrail marking where the linear read is trustworthy |
-| `python/jspace` | global-workspace readout (Jacobian / logit lens) | which concepts are "broadcast" and verbalizable at each layer |
+| `python/jspace` | the same workspace readout in Python | applies an off-the-shelf published `*_jacobian_lens.pt` + logit-lens to any HF model's capture — the reproduce-anywhere companion to `mojo/jspace` |
 
 ## Build
 
